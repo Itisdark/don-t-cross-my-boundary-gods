@@ -1,0 +1,15 @@
+:root { color-scheme: dark; }
+body { margin: 0; background: #0b0b13; color: #f7eedb; font: 1rem/1.5 system-ui, sans-serif; }
+header, footer { box-sizing: border-box; max-width: 800px; margin: auto; padding: 1rem; }
+h1 { margin: .5rem 0 0; font: 700 clamp(1.65rem, 5vw, 2.5rem)/1.2 Georgia, serif; }
+main { max-width: 800px; margin: auto; }
+img { display: block; width: 100%; height: auto; }
+a { color: #ffd477; text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.reading-progress { position: fixed; inset: 0 0 auto; height: 3px; background: #262133; z-index: 1; }
+.reading-progress span { display: block; height: 100%; background: #ffd477; transform: scaleX(0); transform-origin: left; }
+.resume { margin-top: .8rem; padding: .55rem .85rem; border: 1px solid #ffd477; border-radius: .5rem; color: #ffd477; background: transparent; font: inherit; cursor: pointer; }
+.resume:focus-visible { outline: 2px solid #ffd477; outline-offset: 4px; }
+footer { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.episode-next { margin-left: auto; font-weight: 700; }
