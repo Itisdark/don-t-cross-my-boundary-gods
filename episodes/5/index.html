@@ -11,6 +11,13 @@
     #top:has(.resume[hidden]) { display: none; }
     .court-opening { overflow: hidden; }
     .court-opening img { margin-top: -8.29%; }
+    .scene-blend {
+      position: relative;
+      margin-top: -4%;
+      mask-image: linear-gradient(to bottom, transparent, black var(--blend-depth));
+    }
+    .valley-transition { --blend-depth: 2.67%; }
+    .scout-scene { --blend-depth: 1.33%; }
   </style>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -41,7 +48,8 @@
     <div class="court-opening">
       <img src="asura-court.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="A wounded Asura commander reports that heavenly lightning struck both armies while the courtyard stayed untouched. The sovereign wonders if the Trinity intervened and orders a retreat and rescue.">
     </div>
-    <img src="wounded-scout.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik wakes from his nap and finds a wounded Deva scout hiding in shrubs outside the gate. An Asura arrow is lodged in the scout’s calf.">
+    <img class="scene-blend valley-transition" src="valley-transition.webp" width="800" height="1200" decoding="async" loading="lazy" alt="Storm clouds give way to sunlight over the wooded valley.">
+    <img class="scene-blend scout-scene" src="wounded-scout.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik wakes from his nap and finds a wounded Deva scout hiding in shrubs outside the gate. An Asura arrow is lodged in the scout’s calf.">
   </main>
   <footer>
     <a href="#">Back to top</a>
