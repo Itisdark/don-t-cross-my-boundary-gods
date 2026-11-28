@@ -288,17 +288,6 @@
       user-select: none;
     }
 
-    .sim-stage.shake {
-      animation: stageShake 0.36s cubic-bezier(.36,.07,.19,.97) both;
-    }
-
-    @keyframes stageShake {
-      10%, 90% { transform: translate3d(-2px, 0, 0); }
-      20%, 80% { transform: translate3d(4px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
-      40%, 60% { transform: translate3d(5px, 0, 0); }
-    }
-
     .sim-hud {
       position: absolute;
       top: 14px;
@@ -342,11 +331,20 @@
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .golden-dome.pulse {
-      transform: scale(1.05);
-      box-shadow:
-        0 0 55px rgba(255, 217, 125, 0.88),
-        inset 0 0 40px rgba(255, 217, 125, 0.65);
+    .sim-effects {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .sim-effects > * {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
     }
 
     .courtyard-core {
@@ -367,50 +365,6 @@
       font-size: 0.74rem;
       color: #cbd5e1;
       margin-top: 2px;
-    }
-
-    .shockwave {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 3px solid var(--gold-bright);
-      transform: translate(-50%, -50%) scale(0.2);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .shockwave.active {
-      animation: rippleOut 0.65s ease-out forwards;
-    }
-
-    @keyframes rippleOut {
-      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.95; }
-      100% { transform: translate(-50%, -50%) scale(6.5); opacity: 0; }
-    }
-
-    .bolt {
-      position: absolute;
-      top: -20px;
-      left: 50%;
-      width: 6px;
-      height: 120px;
-      border-radius: 999px;
-      transform: translateX(-50%);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .bolt.strike {
-      animation: boltDrop 0.42s ease-in forwards;
-    }
-
-    @keyframes boltDrop {
-      0% { top: -40px; opacity: 1; }
-      75% { top: 95px; opacity: 1; }
-      100% { top: 110px; opacity: 0; }
     }
 
     .sim-log {
@@ -921,11 +875,9 @@ html{scroll-padding-top:100px}body{background:radial-gradient(ellipse at 50% 0,#
               <span class="hud-pill" id="deflectCount">ATTACKS DEFLECTED: 0</span>
             </div>
 
-            <div class="bolt" id="simBolt"></div>
-            <div class="shockwave" id="simWave"></div>
-
             <div class="dome-wrap">
               <div class="golden-dome" id="goldenDome"></div>
+              <svg class="sim-effects" id="simEffects" viewBox="0 0 220 155" aria-hidden="true"></svg>
               <div class="courtyard-core">
                 <div class="courtyard-title">SANCTUARY DOME</div>
                 <div class="courtyard-sub">Status: Quiet Nap In Progress</div>
@@ -1154,40 +1106,132 @@ html{scroll-padding-top:100px}body{background:radial-gradient(ellipse at 50% 0,#
     };
 
     let deflects = 0;
-    const stage = document.getElementById("simStage");
     const dome = document.getElementById("goldenDome");
-    const bolt = document.getElementById("simBolt");
-    const wave = document.getElementById("simWave");
+    const effects = document.getElementById("simEffects");
     const countEl = document.getElementById("deflectCount");
     const logSys = document.getElementById("logSys");
     const logQuote = document.getElementById("logQuote");
 
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const gold = "#ffd477";
+    const white = "#fff6d5";
+    let domeAnimation;
+    let resultTimer;
+
+    function drawEffect(tag, attrs, keyframes, duration, delay = 0) {
+      const shape = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attrs)) shape.setAttribute(name, value);
+      effects.append(shape);
+      const animation = shape.animate(keyframes, { duration, delay, easing: "ease-out" });
+      animation.onfinish = () => shape.remove();
+    }
+
+    function stroke(path, color, width, keyframes, duration, delay = 0, attrs = {}) {
+      drawEffect("path", {
+        d: path, fill: "none", stroke: color, "stroke-width": width,
+        "stroke-linecap": "round", "stroke-linejoin": "round", ...attrs
+      }, keyframes, duration, delay);
+    }
+
+    function ring(x, y, color, delay, duration, scale) {
+      drawEffect("circle", { cx: x, cy: y, r: 8, fill: "none", stroke: color, "stroke-width": 2 }, [
+        { opacity: 1, transform: "scale(.35)" },
+        { opacity: 0, transform: `scale(${scale})` }
+      ], duration, delay);
+    }
+
+    const animateAttack = {
+      arrows(color) {
+        const contacts = [[12, 70], [35, 29], [62, 12], [91, 3], [121, 2], [148, 8], [175, 23]];
+        contacts.forEach(([x, y], index) => {
+          const delay = index * 42;
+          stroke(`M${x - 25} ${y - 45} L${x} ${y} m-8 -3 l8 3 -1 -9`, color, 2.5, [
+            { opacity: .15, transform: "translate(-40px, -72px)" },
+            { opacity: 1, transform: "translate(0, 0)", offset: .87 },
+            { opacity: 0, transform: "translate(0, 0)" }
+          ], 245, delay);
+          ring(x, y, gold, delay + 210, 390, 2.45);
+          stroke(`M${x - 3} ${y - 3} l-2 -6 m7 5 l4 -8 m-3 10 l8 -2`, white, 2, [
+            { opacity: 1 }, { opacity: 0, transform: "translate(4px, -13px) scale(1.6)" }
+          ], 300, delay + 210);
+        });
+        return 465;
+      },
+      spear(color) {
+        const shaft = "M85 -58 L193 41 m-24 -3 l24 3 -7 -23";
+        stroke(shaft, color, 9, [
+          { opacity: .3, transform: "translate(-83px, -76px)" },
+          { opacity: 1, transform: "translate(0, 0)", offset: .44 },
+          { opacity: 1, transform: "translate(0, 0)", offset: .54 },
+          { opacity: 0, transform: "translate(90px, -125px) rotate(-73deg)" }
+        ], 750);
+        stroke("M169 17 Q198 32 211 74", white, 4, [
+          { opacity: 1, transform: "translate(-8px, 3px) scale(.65)" },
+          { opacity: .95, transform: "translate(-3px, 1px) scale(1)" },
+          { opacity: 0, transform: "translate(14px, -4px) scale(1.25)" }
+        ], 405, 330);
+        ring(193, 41, gold, 330, 420, 3.6);
+        return 355;
+      },
+      thunder(color) {
+        const fork = "M121 -105 L104 -66 124 -58 95 -32 112 -27 110 2 M104 -66 L75 -59 62 -36 M95 -32 L67 -20 59 -6 M124 -58 L146 -42 152 -18";
+        const flash = [{ opacity: .12 }, { opacity: .93, offset: .25 }, { opacity: 0 }];
+        stroke(fork, color, 13, flash, 290);
+        stroke(fork, white, 3, flash, 250);
+        for (const path of ["M110 2 Q36 0 8 77", "M110 2 Q184 0 212 77", "M110 2 Q100 53 110 113"]) {
+          stroke(path, gold, 3, [
+            { opacity: 1, strokeDashoffset: 1 },
+            { opacity: .9, strokeDashoffset: 0, offset: .74 },
+            { opacity: 0, strokeDashoffset: 0 }
+          ], 520, 115, { pathLength: 1, "stroke-dasharray": 1 });
+        }
+        [72, 110, 148].forEach((x, index) => ring(x, 111, gold, 370 + index * 55, 520, 1.8));
+        return 380;
+      },
+      wrath(color) {
+        for (let index = 0; index < 3; index++) {
+          stroke("M-28 0 Q110 62 248 0", color, 3 + index * 2, [
+            { opacity: .4, transform: "translateY(-95px) scaleX(1.4)" },
+            { opacity: .92, transform: "translateY(-18px) scaleX(.9)", offset: .5 },
+            { opacity: 0, transform: "translateY(-120px) scaleX(1.85)" }
+          ], 770, index * 55);
+        }
+        stroke("M4 108 C8 46 39 2 110 2 S212 46 216 108", white, 5, [
+          { opacity: .9, transform: "scale(.98, .78)" },
+          { opacity: .95, transform: "scale(1.08, 1.1)", offset: .36 },
+          { opacity: 0, transform: "translateY(-25px) scale(1.42, 1.35)" }
+        ], 590, 385);
+        domeAnimation = dome.animate([
+          { transform: "scale(1)" },
+          { transform: "scale(1.04, .86)", offset: .27 },
+          { transform: "scale(1.07, 1.07)", offset: .55 },
+          { transform: "scale(1)" }
+        ], { duration: 535, delay: 300, easing: "ease-out" });
+        return 420;
+      }
+    };
+
     document.querySelectorAll(".atk-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        const data = attacks[btn.dataset.atk];
-        deflects++;
-        countEl.textContent = "ATTACKS DEFLECTED: " + deflects;
+        const attack = btn.dataset.atk;
+        const data = attacks[attack];
+        clearTimeout(resultTimer);
+        effects.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+        effects.replaceChildren();
+        domeAnimation?.cancel();
 
-        bolt.style.background = `linear-gradient(180deg, transparent, ${data.color}, #ffffff)`;
-        bolt.style.boxShadow = `0 0 22px ${data.color}`;
-
-        bolt.classList.remove("strike");
-        wave.classList.remove("active");
-        stage.classList.remove("shake");
-        dome.classList.remove("pulse");
-
-        void bolt.offsetWidth;
-        bolt.classList.add("strike");
-
-        setTimeout(() => {
-          dome.classList.add("pulse");
-          wave.classList.add("active");
-          stage.classList.add("shake");
+        const showResult = () => {
           logSys.textContent = data.sys;
           logQuote.textContent = data.quote;
-        }, 210);
+        };
+        if (reducedMotion.matches || typeof effects.animate !== "function") {
+          showResult();
+        } else {
+          resultTimer = setTimeout(showResult, animateAttack[attack](data.color));
+        }
 
-        setTimeout(() => dome.classList.remove("pulse"), 520);
+        deflects++;
+        countEl.textContent = "ATTACKS DEFLECTED: " + deflects;
       });
     });
 
