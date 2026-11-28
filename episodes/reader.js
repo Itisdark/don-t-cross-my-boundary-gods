@@ -4,7 +4,8 @@ const resume = document.querySelector(".resume");
 const toolbar = document.querySelector(".reader-toolbar");
 const menu = document.querySelector(".episode-menu");
 let toolbarPosition = Math.max(0, scrollY);
-const positionKey = "boundary-reader-episode-" + art.dataset.episode;
+const episode = art.dataset.episode;
+const positionKey = "boundary-reader-episode-" + episode;
 let saved = 0;
 try { saved = Number(localStorage.getItem(positionKey)) || 0; } catch {}
 resume.hidden = !(saved >= .05 && saved < .98);
@@ -40,7 +41,10 @@ function updateProgress() {
 function savePosition() {
   const position = progress();
   if (position < .01 && !resume.hidden) return;
-  try { localStorage.setItem(positionKey, position.toFixed(4)); } catch {}
+  try {
+    localStorage.setItem(positionKey, position.toFixed(4));
+    if (position >= .01) localStorage.setItem("boundary-reader-last-episode", episode);
+  } catch {}
 }
 
 document.addEventListener("click", event => {
@@ -53,10 +57,16 @@ menu.addEventListener("keydown", event => {
   }
 });
 
-resume.addEventListener("click", () => {
+function resumeReading() {
   resume.hidden = true;
-  scrollTo(0, art.offsetTop + saved * readingDistance());
-});
+  scrollTo({ top: art.offsetTop + saved * readingDistance(), behavior: "instant" });
+}
+
+resume.addEventListener("click", resumeReading);
+if (location.hash === "#resume") {
+  history.replaceState(history.state, "", location.pathname + location.search);
+  if (!resume.hidden) resumeReading();
+}
 addEventListener("scroll", () => {
   updateProgress();
   clearTimeout(saveTimer);
