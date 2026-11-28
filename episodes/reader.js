@@ -1,6 +1,9 @@
 const art = document.querySelector("main");
 const bar = document.querySelector(".reading-progress span");
 const resume = document.querySelector(".resume");
+const toolbar = document.querySelector(".reader-toolbar");
+const menu = document.querySelector(".episode-menu");
+let toolbarPosition = Math.max(0, scrollY);
 const positionKey = "boundary-reader-episode-" + art.dataset.episode;
 let saved = 0;
 try { saved = Number(localStorage.getItem(positionKey)) || 0; } catch {}
@@ -20,6 +23,15 @@ function updateProgress() {
   if (drawPending) return;
   drawPending = true;
   requestAnimationFrame(() => {
+    const position = Math.max(0, scrollY);
+    const movement = position - toolbarPosition;
+    if (position < art.offsetTop || movement < -12 || menu.open) {
+      toolbar.classList.remove("is-hidden");
+      toolbarPosition = position;
+    } else if (movement > 12) {
+      toolbar.classList.add("is-hidden");
+      toolbarPosition = position;
+    }
     bar.style.transform = `scaleX(${progress()})`;
     drawPending = false;
   });
@@ -30,6 +42,16 @@ function savePosition() {
   if (position < .01 && !resume.hidden) return;
   try { localStorage.setItem(positionKey, position.toFixed(4)); } catch {}
 }
+
+document.addEventListener("click", event => {
+  if (!menu.contains(event.target)) menu.open = false;
+});
+menu.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.open) {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  }
+});
 
 resume.addEventListener("click", () => {
   resume.hidden = true;
