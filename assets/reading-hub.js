@@ -1,4 +1,21 @@
 (() => {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const menu = document.querySelector("#site-links");
+  menuToggle.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!open));
+  });
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) menuToggle.setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      menuToggle.setAttribute("aria-expanded", "false");
+      if (menuToggle.getClientRects().length) menuToggle.focus();
+    }
+  });
+  menuToggle.hidden = false;
+
   const library = document.querySelector(".episode-grid");
   const cards = Array.from(library.querySelectorAll(".episode-card")).map(link => ({
     link,
@@ -8,6 +25,7 @@
   }));
   const ascending = [...cards].reverse();
   const resumeLink = document.querySelector("#continue-reading");
+  const latestLink = document.querySelector("#hero-latest");
   const bookmarkLink = document.querySelector("#saved-page");
   const search = document.querySelector("#chapter-search");
   const sort = document.querySelector("#chapter-sort");
@@ -29,6 +47,7 @@
       || cards.find(card => position(card.number) >= .98);
     const current = valid ? last : older?.number;
     resumeLink.hidden = !current;
+    latestLink.hidden = Boolean(current);
     if (current) {
       const finished = position(current) >= .98;
       const next = finished && ascending.find(card => card.number > current);

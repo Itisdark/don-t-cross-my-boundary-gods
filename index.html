@@ -15,36 +15,42 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090a13'/%3E%3Cpath d='M32 7 53 19v25L32 57 11 44V19Z' fill='none' stroke='%23f5b942' stroke-width='3'/%3E%3Cpath d='M32 15 37 27 49 32 37 37 32 49 27 37 15 32 27 27Z' fill='%23ffd97d'/%3E%3C/svg%3E">
 
-  <link rel="stylesheet" href="/assets/reading-hub.css">
-  <script src="/assets/reading-hub.js" defer></script>
+  <link rel="stylesheet" href="/assets/reading-hub.css?v=2">
+  <script src="/assets/reading-hub.js?v=2" defer></script>
   <script src="/assets/boundary-game.js" defer></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header comic-header">
     <div class="wrap site-nav">
-      <a class="brand" href="/" aria-label="Don’t Cross My Boundary, Gods! Home"><span class="seal" aria-hidden="true">◇</span><span>Don’t Cross My Boundary,<br><strong>Gods!</strong></span></a>
-      <nav aria-label="Main navigation"><a href="#read">Episodes</a><a href="#snippets">Art gallery</a><a href="#simulator">Play</a><a href="#realms">World guide</a><a href="/contact/">Contact</a></nav>
+      <a class="brand" href="/" aria-label="Don’t Cross My Boundary, Gods! Home"><span class="boundary-seal" aria-hidden="true">✦</span><span>Don’t Cross My<br><strong>Boundary, Gods!</strong></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links" hidden>Menu</button>
+      <nav id="site-links" aria-label="Main navigation"><a href="#read">Episodes</a><a href="#snippets">Art gallery</a><a href="#simulator">Play</a><a href="#realms">World guide</a><a href="/contact/">Contact</a></nav>
     </div>
   </header>
   <main id="main-content">
-    <section class="hero wrap" aria-labelledby="series-title">
-      <div class="hero-copy">
-        <h1 id="series-title">Don’t Cross My<br>Boundary, <em>Gods!</em></h1>
-        <p>Advik wanted a quiet courtyard. His golden boundary made the heavens tremble, and now he’s taking his first real trip into the mortal realm.</p>
-        <div class="actions">
-          <a class="button solid" id="continue-reading" href="/episodes/1/" hidden>Continue reading</a>
-          <a class="button solid" id="hero-latest" href="/episodes/12/">Read Episode 12</a>
-          <a class="button" href="/episodes/1/">Start at Episode 1</a>
-        </div>
-        <a class="bookmark-link" id="saved-page" href="#read" hidden>Open bookmarked page</a>
-      </div>
-      <a class="hero-art" href="/episodes/12/">
+    <section class="hero" aria-labelledby="series-title">
+      <div class="hero-art">
         <img src="/assets/arena-hero.webp" width="724" height="732" alt="Advik faces the torchlit Mayapuri arena from the foot of its steps" fetchpriority="high" decoding="async">
-        <div class="hero-caption"><span>Latest episode · 12</span><h2>Anyone Else?</h2></div>
-      </a>
+      </div>
+      <div class="hero-inner wrap">
+        <div class="hero-copy">
+          <h1 id="series-title">Don’t Cross My<br>Boundary, <em>Gods!</em></h1>
+          <p>Advik wanted a quiet courtyard. The heavens had other plans.</p>
+          <div class="actions">
+            <a class="button solid" id="continue-reading" href="/episodes/1/" hidden>Continue reading</a>
+            <a class="button solid" id="hero-latest" href="/episodes/12/">Read Episode 12</a>
+            <a class="button hero-start" href="/episodes/1/">Start at Episode 1</a>
+          </div>
+          <a class="bookmark-link" id="saved-page" href="#read" hidden>Open bookmarked page</a>
+        </div>
+        <a class="hero-feature" href="/episodes/12/">
+          <div><span>Latest episode · 12</span><h2>Anyone Else?</h2></div>
+          <span class="feature-mark" aria-hidden="true">✦</span>
+        </a>
+      </div>
     </section>
 
     <section class="section wrap" id="read" aria-labelledby="episode-library-title">
