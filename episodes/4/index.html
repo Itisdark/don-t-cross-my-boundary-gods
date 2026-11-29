@@ -16,7 +16,7 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <nav class="reader-toolbar" aria-label="Reader navigation">
     <div class="reader-toolbar-inner">
-      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">← Series</a>
+      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">Series</a>
       <details class="episode-menu">
         <summary>Episode 4 <span aria-hidden="true">▾</span></summary>
         <div class="episode-menu-links">
@@ -34,29 +34,41 @@
           <a href="/episodes/12/">Episode 12</a>
         </div>
       </details>
+      <button type="button" class="reader-options" hidden>Reader tools</button>
     </div>
   </nav>
   <header id="top">
-    <p>Don’t Cross My Boundary, Gods</p>
-    <h1>Episode 4</h1>
+    <p>Episode 4</p>
+    <h1>Calm Before the Thunder</h1>
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main data-episode="4" aria-label="Episode 4 artwork">
-    <img src="ep04_01.webp" width="800" height="1280" decoding="async" fetchpriority="high" alt="Episode 4, page 1 of 7.">
-    <img src="ep04_02.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 2 of 7.">
-    <img src="ep04_03.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 3 of 7.">
-    <img src="ep04_04.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 4 of 7.">
-    <img src="ep04_05.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 5 of 7.">
-    <img src="ep04_06.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 6 of 7.">
-    <img src="ep04_07.webp" width="800" height="918" decoding="async" loading="lazy" alt="Episode 4, page 7 of 7.">
+    <img id="page-1" src="ep04_01.webp" width="800" height="1280" decoding="async" fetchpriority="high" alt="Episode 4, page 1 of 7.">
+    <img id="page-2" src="ep04_02.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 2 of 7.">
+    <img id="page-3" src="ep04_03.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 3 of 7.">
+    <img id="page-4" src="ep04_04.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 4 of 7.">
+    <img id="page-5" src="ep04_05.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 5 of 7.">
+    <img id="page-6" src="ep04_06.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Episode 4, page 6 of 7.">
+    <img id="page-7" src="ep04_07.webp" width="800" height="918" decoding="async" loading="lazy" alt="Episode 4, page 7 of 7.">
   </main>
   <footer>
-    <a href="#">Back to top</a>
-    <a class="episode-next" href="/episodes/5/">Next: Episode 5 →</a>
-    <a href="/episodes/3/">← Previous: Episode 3</a>
+    <a href="#top">Back to top</a>
+    <a class="episode-next" href="/episodes/5/">Next: Episode 5</a>
+    <a href="/episodes/3/">Previous: Episode 3</a>
     <a href="/#read">Back to the series</a>
     <a href="https://www.webtoons.com/en/canvas/dont-cross-my-boundary-gods/list?title_no=1190016">More chapters on WEBTOON</a>
+    <a href="/contact/">Contact Author</a>
   </footer>
+  <dialog class="reader-dialog" aria-labelledby="reader-tools-title">
+    <div class="reader-dialog-heading"><h2 id="reader-tools-title">Reader tools</h2><form method="dialog"><button type="submit">Close</button></form></div>
+    <label class="reader-page-control">Jump to page <select class="reader-page-select"></select></label>
+    <div class="reader-dialog-actions">
+      <button type="button" class="reader-bookmark">Bookmark this page</button>
+      <button type="button" class="reader-share">Share this page</button>
+      <button type="button" class="reader-focus" aria-pressed="false">Focus mode</button>
+    </div>
+    <p class="reader-message" role="status"></p>
+  </dialog>
   <script src="/episodes/reader.js" defer></script>
 </body>
 </html>

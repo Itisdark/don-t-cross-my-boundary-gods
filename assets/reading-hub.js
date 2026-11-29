@@ -1,37 +1,174 @@
-const continueLink = document.querySelector("#continue-reading");
-const episodes = Array.from(document.querySelectorAll(".episode-card")).reverse();
+(() => {
+  const library = document.querySelector(".episode-grid");
+  const cards = Array.from(library.querySelectorAll(".episode-card")).map(link => ({
+    link,
+    row: link.closest("li"),
+    number: Number(link.dataset.episode),
+    words: link.textContent.toLowerCase().replace(/\s+/g, " ").trim()
+  }));
+  const ascending = [...cards].reverse();
+  const resumeLink = document.querySelector("#continue-reading");
+  const bookmarkLink = document.querySelector("#saved-page");
+  const search = document.querySelector("#chapter-search");
+  const sort = document.querySelector("#chapter-sort");
+  const unread = document.querySelector("#unread");
+  const empty = document.querySelector("#no-episodes");
 
-function updateContinueReading() {
-  try {
-    const progress = episodes.map(card => {
-      const number = card.dataset.episode;
-      const position = Number(localStorage.getItem("boundary-reader-episode-" + number));
-      return { card, number, position };
-    });
-    const last = localStorage.getItem("boundary-reader-last-episode");
-    let index = progress.findIndex(episode => episode.number === last && episode.position >= .01);
-    if (index === -1) {
-      // Earlier readers saved positions without recording which episode was opened last.
-      index = progress.findLastIndex(episode => episode.position >= .05 && episode.position < .98);
-      if (index === -1) index = progress.findLastIndex(episode => episode.position >= .98);
-    }
-    if (index === -1) {
-      continueLink.hidden = true;
-      return;
-    }
-
-    const finished = progress[index].position >= .98;
-    const next = finished && progress[index + 1];
-    const destination = next || progress[index];
-    const resume = destination.position >= .05 && destination.position < .98;
-    continueLink.href = destination.card.href + (resume ? "#resume" : "");
-    continueLink.textContent = finished && !next
-      ? "Reread Episode " + destination.number
-      : "Continue reading · Episode " + destination.number;
-    continueLink.hidden = false;
-  } catch {
-    continueLink.hidden = true;
+  function load(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
   }
-}
 
-addEventListener("pageshow", updateContinueReading);
+  function position(number) {
+    return Math.max(0, Math.min(1, Number(load("boundary-reader-episode-" + number)) || 0));
+  }
+
+  function syncReading() {
+    const last = Number(load("boundary-reader-last-episode"));
+    const valid = last > 0 && ascending.some(card => card.number === last) && position(last) >= .01;
+    const older = [...cards].find(card => position(card.number) >= .05 && position(card.number) < .98)
+      || cards.find(card => position(card.number) >= .98);
+    const current = valid ? last : older?.number;
+    resumeLink.hidden = !current;
+    if (current) {
+      const finished = position(current) >= .98;
+      const next = finished && ascending.find(card => card.number > current);
+      const number = next ? next.number : current;
+      const resume = position(number) >= .05 && position(number) < .98;
+      resumeLink.href = "/episodes/" + number + "/" + (resume ? "#resume" : "");
+      resumeLink.textContent = (finished && !next ? "Reread Episode " : "Continue Episode ") + number;
+    }
+
+    let bookmark = null;
+    try { bookmark = JSON.parse(load("boundary-reader-bookmark")); } catch {}
+    const hasBookmark = bookmark && Number.isInteger(bookmark.page) && bookmark.page > 0
+      && ascending.some(card => card.number === bookmark.episode);
+    bookmarkLink.hidden = !hasBookmark;
+    if (hasBookmark) {
+      bookmarkLink.href = "/episodes/" + bookmark.episode + "/#page-" + bookmark.page;
+      bookmarkLink.textContent = "Bookmark · Episode " + bookmark.episode + ", page " + bookmark.page;
+    }
+    cards.forEach(card => {
+      let badge = card.link.querySelector(".read-state");
+      const progress = position(card.number);
+      if (!badge && progress >= .01) {
+        badge = document.createElement("small");
+        badge.className = "read-state";
+        card.link.querySelector(".episode-card-copy").append(badge);
+      }
+      if (badge) {
+        badge.hidden = progress < .01;
+        badge.textContent = progress >= .98 ? "Finished" : Math.max(1, Math.floor(progress * 100)) + "% read";
+      }
+    });
+    filterEpisodes();
+  }
+
+  function filterEpisodes() {
+    const query = search.value.toLowerCase().trim();
+    const episodeNumber = /^(?:episode\s+)?0*(\d+)$/.exec(query);
+    const words = query.split(/\s+/).filter(Boolean);
+    const onlyUnread = unread.getAttribute("aria-pressed") === "true";
+    let shown = 0;
+    cards.forEach(card => {
+      const match = episodeNumber ? card.number === Number(episodeNumber[1]) : words.every(word => card.words.includes(word));
+      card.row.hidden = !match || (onlyUnread && position(card.number) >= .01);
+      if (!card.row.hidden) shown++;
+    });
+    empty.hidden = shown > 0;
+  }
+
+  search.addEventListener("input", filterEpisodes);
+  unread.addEventListener("click", () => {
+    unread.setAttribute("aria-pressed", String(unread.getAttribute("aria-pressed") !== "true"));
+    filterEpisodes();
+  });
+  sort.addEventListener("change", () => {
+    const oldest = sort.value === "oldest";
+    library.toggleAttribute("reversed", !oldest);
+    for (const card of oldest ? ascending : cards) library.append(card.row);
+  });
+  document.querySelector(".library-tools").hidden = false;
+  syncReading();
+  addEventListener("pageshow", syncReading);
+
+  const filters = Array.from(document.querySelectorAll("[data-filter]"));
+  const scenes = Array.from(document.querySelectorAll(".scene-card"));
+  const dialog = document.querySelector("#scene-dialog");
+  const view = document.querySelector("#scene-image");
+  const previous = document.querySelector("#scene-prev");
+  const next = document.querySelector("#scene-next");
+  let selected = 0;
+  let visible = scenes;
+  let trigger;
+
+  function showScene(index) {
+    selected = Math.max(0, Math.min(visible.length - 1, index));
+    const scene = visible[selected].querySelector(".scene-open");
+    view.src = scene.href;
+    view.alt = scene.querySelector("img").alt;
+    document.querySelector("#scene-title").textContent = scene.dataset.title;
+    document.querySelector("#scene-count").textContent = (selected + 1) + " / " + visible.length;
+    const source = document.querySelector("#scene-episode");
+    source.href = "/episodes/" + scene.dataset.episode + "/";
+    source.textContent = "Read Episode " + scene.dataset.episode;
+    previous.disabled = selected === 0;
+    next.disabled = selected + 1 === visible.length;
+  }
+
+  filters.forEach(button => button.addEventListener("click", () => {
+    const category = button.dataset.filter;
+    filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+    scenes.forEach(scene => { scene.hidden = category !== "All" && scene.dataset.group !== category; });
+    visible = scenes.filter(scene => !scene.hidden);
+  }));
+  document.querySelector(".filters").hidden = false;
+  if (typeof dialog.showModal === "function") {
+    scenes.forEach(scene => {
+      const opener = scene.querySelector(".scene-open");
+      opener.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        trigger = opener;
+        showScene(visible.indexOf(scene));
+        dialog.showModal();
+      });
+    });
+    previous.addEventListener("click", () => showScene(selected - 1));
+    next.addEventListener("click", () => showScene(selected + 1));
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        showScene(selected + (event.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+    dialog.addEventListener("close", () => trigger?.focus());
+  }
+
+  const share = document.querySelector("#site-share");
+  const copy = document.querySelector("#copyUpiBtn");
+  const contactStatus = document.querySelector("#contact-status");
+  share.hidden = false;
+  share.addEventListener("click", async () => {
+    const data = { title: "Don’t Cross My Boundary, Gods!", url: location.origin + "/" };
+    try {
+      if (navigator.share) await navigator.share(data);
+      else {
+        await navigator.clipboard.writeText(data.url);
+        contactStatus.textContent = "Website link copied.";
+      }
+    } catch (error) {
+      if (error.name !== "AbortError") contactStatus.textContent = data.url;
+    }
+  });
+  if (navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.querySelector("#upiIdText").textContent);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Copy failed";
+      }
+    });
+  }
+})();

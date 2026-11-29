@@ -16,7 +16,7 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <nav class="reader-toolbar" aria-label="Reader navigation">
     <div class="reader-toolbar-inner">
-      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">← Series</a>
+      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">Series</a>
       <details class="episode-menu">
         <summary>Episode 2 <span aria-hidden="true">▾</span></summary>
         <div class="episode-menu-links">
@@ -34,26 +34,38 @@
           <a href="/episodes/12/">Episode 12</a>
         </div>
       </details>
+      <button type="button" class="reader-options" hidden>Reader tools</button>
     </div>
   </nav>
   <header id="top">
-    <p>Don’t Cross My Boundary, Gods</p>
-    <h1>Episode 2</h1>
+    <p>Episode 2</p>
+    <h1>Ambush Over Mayapuri</h1>
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main data-episode="2" aria-label="Episode 2 artwork">
-    <img src="ep02_01.webp" width="800" height="1280" decoding="async" fetchpriority="high" alt="The Devas discuss Asura raids on Mayapuri as arrows rise from the forest.">
-    <img src="ep02_02.webp" width="800" height="1280" decoding="async" loading="lazy" alt="The Devas raise their golden shields against the ambush.">
-    <img src="ep02_03.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Asura archers keep firing. Stray arrows strike the golden dome around Advik’s courtyard.">
-    <img src="ep02_04.webp" width="800" height="587" decoding="async" loading="lazy" alt="Advik reflects on how the boundary protects his mango platter and takes a bite.">
+    <img id="page-1" src="ep02_01.webp" width="800" height="1280" decoding="async" fetchpriority="high" alt="The Devas discuss Asura raids on Mayapuri as arrows rise from the forest.">
+    <img id="page-2" src="ep02_02.webp" width="800" height="1280" decoding="async" loading="lazy" alt="The Devas raise their golden shields against the ambush.">
+    <img id="page-3" src="ep02_03.webp" width="800" height="1280" decoding="async" loading="lazy" alt="Asura archers keep firing. Stray arrows strike the golden dome around Advik’s courtyard.">
+    <img id="page-4" src="ep02_04.webp" width="800" height="587" decoding="async" loading="lazy" alt="Advik reflects on how the boundary protects his mango platter and takes a bite.">
   </main>
   <footer>
-    <a href="#">Back to top</a>
-    <a class="episode-next" href="/episodes/3/">Next: Episode 3 →</a>
-    <a href="/episodes/1/">← Previous: Episode 1</a>
+    <a href="#top">Back to top</a>
+    <a class="episode-next" href="/episodes/3/">Next: Episode 3</a>
+    <a href="/episodes/1/">Previous: Episode 1</a>
     <a href="/#read">Back to the series</a>
     <a href="https://www.webtoons.com/en/canvas/dont-cross-my-boundary-gods/list?title_no=1190016">More chapters on WEBTOON</a>
+    <a href="/contact/">Contact Author</a>
   </footer>
+  <dialog class="reader-dialog" aria-labelledby="reader-tools-title">
+    <div class="reader-dialog-heading"><h2 id="reader-tools-title">Reader tools</h2><form method="dialog"><button type="submit">Close</button></form></div>
+    <label class="reader-page-control">Jump to page <select class="reader-page-select"></select></label>
+    <div class="reader-dialog-actions">
+      <button type="button" class="reader-bookmark">Bookmark this page</button>
+      <button type="button" class="reader-share">Share this page</button>
+      <button type="button" class="reader-focus" aria-pressed="false">Focus mode</button>
+    </div>
+    <p class="reader-message" role="status"></p>
+  </dialog>
   <script src="/episodes/reader.js" defer></script>
 </body>
 </html>

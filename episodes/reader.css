@@ -68,3 +68,51 @@ footer { padding-block: 1.4rem 2rem; }
 @media (prefers-reduced-motion: reduce) {
   .reader-toolbar { transition: none; }
 }
+
+:root { --reader-nav: 53px; scroll-padding-top: calc(var(--reader-nav) + 5px); }
+body { background: #101019; }
+#top { padding-block: 1.25rem 1.1rem; }
+#top p { color: #f0bd70; }
+h1 { color: #f7eedb; }
+.reader-toolbar { background: #101019fa; }
+.reader-toolbar-inner { position: relative; min-height: var(--reader-nav); gap: .5rem; }
+.reader-toolbar a, .reader-toolbar summary { min-height: 44px; }
+.reader-toolbar summary { white-space: nowrap; }
+.reader-toolbar .episode-menu { margin-left: auto; }
+.reader-toolbar .reader-options, .reader-dialog button, .reader-dialog select {
+  min-height: 44px;
+  padding: .45rem .66rem;
+  border: 1px solid #66576e;
+  background: #1c1927;
+  color: #f7eedb;
+  border-radius: .35rem;
+  cursor: pointer;
+  font: inherit;
+}
+.reader-toolbar .reader-options { font-size: .875rem; white-space: nowrap; }
+.reader-toolbar-inner > a { font-weight: 700; }
+.reader-toolbar .episode-menu-links { min-width: 10rem; }
+.reader-dialog {
+  background: #171622;
+  color: #f7eedb;
+  border: 1px solid #645069;
+  padding: 1rem;
+  border-radius: .5rem;
+  width: min(440px,calc(100% - 1.25rem));
+}
+.reader-dialog::backdrop { background: #07070bcf; }
+.reader-dialog h2 { margin: 0; font: 700 1.4rem/1.15 Georgia,serif; }
+.reader-dialog-heading, .reader-dialog-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .55rem; }
+.reader-dialog-actions { justify-content: flex-start; margin-top: .75rem; }
+.reader-page-control { display: grid; gap: .3rem; margin-top: .75rem; }
+.reader-message { color: #f0bd70; overflow-wrap: anywhere; }
+.reader-message:empty { display: none; }
+.reader-focus[aria-pressed=true] { border-color: #ffd477; color: #ffd477; }
+body.reader-immersive .reader-toolbar { background: #08080ce6; }
+body.reader-immersive { background: #050507; }
+body.reader-immersive main { max-width: 960px; }
+footer a { min-height: 38px; display: inline-flex; align-items: center; }
+@media(max-width:360px) {
+  .reader-toolbar-inner { gap: .25rem; }
+  .reader-toolbar a, .reader-toolbar summary { padding-inline: .35rem; }
+}

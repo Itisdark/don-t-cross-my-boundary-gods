@@ -17,7 +17,7 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <nav class="reader-toolbar" aria-label="Reader navigation">
     <div class="reader-toolbar-inner">
-      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">← Series</a>
+      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">Series</a>
       <details class="episode-menu">
         <summary>Episode 8 <span aria-hidden="true">▾</span></summary>
         <div class="episode-menu-links">
@@ -35,25 +35,39 @@
           <a href="/episodes/12/">Episode 12</a>
         </div>
       </details>
+      <button type="button" class="reader-options" hidden>Reader tools</button>
     </div>
   </nav>
   <header id="top">
+    <p>Episode 8</p>
+    <h1>Just Call Me Advik</h1>
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main data-episode="8" aria-label="Episode 8 artwork">
-    <img src="cosmic-cycle.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="The scout explains why Ninth Stage cannot ascend to Supreme Tattva. Advik privately asks the System if he could defeat the Trinity.">
-    <img src="nervous-question.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The System reply fades and the scout nervously asks about Advik’s stage.">
-    <img src="just-call-me-advik.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout mistakes Advik’s name for a cultivation stage. Advik asks him to use his name.">
-    <img src="a-mortal.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout calls him Lord Advik and asks again. Advik says he is mortal.">
-    <img src="beyond-the-gate.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout thinks Advik is keeping a low profile. Advik knows he is mortal outside the boundary. A leaf drifts across the line.">
+    <img id="page-1" src="cosmic-cycle.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="The scout explains why Ninth Stage cannot ascend to Supreme Tattva. Advik privately asks the System if he could defeat the Trinity.">
+    <img id="page-2" src="nervous-question.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The System reply fades and the scout nervously asks about Advik’s stage.">
+    <img id="page-3" src="just-call-me-advik.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout mistakes Advik’s name for a cultivation stage. Advik asks him to use his name.">
+    <img id="page-4" src="a-mortal.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout calls him Lord Advik and asks again. Advik says he is mortal.">
+    <img id="page-5" src="beyond-the-gate.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout thinks Advik is keeping a low profile. Advik knows he is mortal outside the boundary. A leaf drifts across the line.">
   </main>
   <footer>
-    <a href="#">Back to top</a>
-    <a href="/episodes/7/">← Previous: Episode 7</a>
-    <a class="episode-next" href="/episodes/9/">Next: Episode 9 →</a>
+    <a href="#top">Back to top</a>
+    <a href="/episodes/7/">Previous: Episode 7</a>
+    <a class="episode-next" href="/episodes/9/">Next: Episode 9</a>
     <a href="/#read">Back to the series</a>
     <a href="https://www.webtoons.com/en/canvas/dont-cross-my-boundary-gods/list?title_no=1190016">More chapters on WEBTOON</a>
+    <a href="/contact/">Contact Author</a>
   </footer>
+  <dialog class="reader-dialog" aria-labelledby="reader-tools-title">
+    <div class="reader-dialog-heading"><h2 id="reader-tools-title">Reader tools</h2><form method="dialog"><button type="submit">Close</button></form></div>
+    <label class="reader-page-control">Jump to page <select class="reader-page-select"></select></label>
+    <div class="reader-dialog-actions">
+      <button type="button" class="reader-bookmark">Bookmark this page</button>
+      <button type="button" class="reader-share">Share this page</button>
+      <button type="button" class="reader-focus" aria-pressed="false">Focus mode</button>
+    </div>
+    <p class="reader-message" role="status"></p>
+  </dialog>
   <script src="/episodes/reader.js" defer></script>
 </body>
 </html>

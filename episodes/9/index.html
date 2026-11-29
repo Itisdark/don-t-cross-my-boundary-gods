@@ -17,7 +17,7 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <nav class="reader-toolbar" aria-label="Reader navigation">
     <div class="reader-toolbar-inner">
-      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">← Series</a>
+      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">Series</a>
       <details class="episode-menu">
         <summary>Episode 9 <span aria-hidden="true">▾</span></summary>
         <div class="episode-menu-links">
@@ -35,26 +35,40 @@
           <a href="/episodes/12/">Episode 12</a>
         </div>
       </details>
+      <button type="button" class="reader-options" hidden>Reader tools</button>
     </div>
   </nav>
   <header id="top">
+    <p>Episode 9</p>
+    <h1>The First Mission</h1>
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main data-episode="9" aria-label="Episode 9 artwork">
-    <img src="first-mission.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="The scout returns to Dev Lok to warn Dev Raj. At his tea table, Advik receives his first System mission in three years.">
-    <img src="winter-2026.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Three years earlier, Advik races to work through winter fog. Headlights bear down on him and his ID badge falls into the road.">
-    <img src="beneath-the-banyan.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik wakes in an unfamiliar courtyard beneath the banyan. The System tells him he is invincible within the boundary.">
-    <img src="spilled-tea.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The mission startles Advik into dropping his tea. He tearfully asks the System if it wants him to die and insists he is a weak mortal.">
-    <img src="test-the-system.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik learns he can control everything within his domain. With a sly smile, he asks the System to expand it by 1,000 km, triggering an error.">
-    <img src="the-golden-expansion.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The System expands the domain by 10,000 km. It makes itself immune to Advik’s powers, and he keeps the expansion.">
+    <img id="page-1" src="first-mission.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="The scout returns to Dev Lok to warn Dev Raj. At his tea table, Advik receives his first System mission in three years.">
+    <img id="page-2" src="winter-2026.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Three years earlier, Advik races to work through winter fog. Headlights bear down on him and his ID badge falls into the road.">
+    <img id="page-3" src="beneath-the-banyan.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik wakes in an unfamiliar courtyard beneath the banyan. The System tells him he is invincible within the boundary.">
+    <img id="page-4" src="spilled-tea.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The mission startles Advik into dropping his tea. He tearfully asks the System if it wants him to die and insists he is a weak mortal.">
+    <img id="page-5" src="test-the-system.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik learns he can control everything within his domain. With a sly smile, he asks the System to expand it by 1,000 km, triggering an error.">
+    <img id="page-6" src="the-golden-expansion.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The System expands the domain by 10,000 km. It makes itself immune to Advik’s powers, and he keeps the expansion.">
   </main>
   <footer>
-    <a href="#">Back to top</a>
-    <a href="/episodes/8/">← Previous: Episode 8</a>
-    <a class="episode-next" href="/episodes/10/">Next: Episode 10 →</a>
+    <a href="#top">Back to top</a>
+    <a href="/episodes/8/">Previous: Episode 8</a>
+    <a class="episode-next" href="/episodes/10/">Next: Episode 10</a>
     <a href="/#read">Back to the series</a>
     <a href="https://www.webtoons.com/en/canvas/dont-cross-my-boundary-gods/list?title_no=1190016">More chapters on WEBTOON</a>
+    <a href="/contact/">Contact Author</a>
   </footer>
+  <dialog class="reader-dialog" aria-labelledby="reader-tools-title">
+    <div class="reader-dialog-heading"><h2 id="reader-tools-title">Reader tools</h2><form method="dialog"><button type="submit">Close</button></form></div>
+    <label class="reader-page-control">Jump to page <select class="reader-page-select"></select></label>
+    <div class="reader-dialog-actions">
+      <button type="button" class="reader-bookmark">Bookmark this page</button>
+      <button type="button" class="reader-share">Share this page</button>
+      <button type="button" class="reader-focus" aria-pressed="false">Focus mode</button>
+    </div>
+    <p class="reader-message" role="status"></p>
+  </dialog>
   <script src="/episodes/reader.js" defer></script>
 </body>
 </html>

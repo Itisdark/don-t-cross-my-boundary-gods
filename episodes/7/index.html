@@ -20,7 +20,7 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <nav class="reader-toolbar" aria-label="Reader navigation">
     <div class="reader-toolbar-inner">
-      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">← Series</a>
+      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">Series</a>
       <details class="episode-menu">
         <summary>Episode 7 <span aria-hidden="true">▾</span></summary>
         <div class="episode-menu-links">
@@ -38,27 +38,41 @@
           <a href="/episodes/12/">Episode 12</a>
         </div>
       </details>
+      <button type="button" class="reader-options" hidden>Reader tools</button>
     </div>
   </nav>
   <header id="top">
+    <p>Episode 7</p>
+    <h1>A Breakthrough in Half a Cup</h1>
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main data-episode="7" aria-label="Episode 7 artwork">
-    <img src="healing-sip.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="The scout cautiously accepts Advik’s tea, sips it, and realizes his leg no longer hurts.">
-    <img src="breakthrough.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Golden ripples cross the pond, leaves rise, and the scout’s breakthrough to Third Stage sends a golden beam into the clouds.">
-    <img src="mortal-path.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik asks about divinity. The scout explains Mortal, Prana Sight, Prana Flow and Sky Path.">
-    <img src="divinity-stages.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout was Peak Second for a century and is now Early Third. Flashes show stages I through VI, including the Asura Commander at Fifth.">
+    <img id="page-1" src="healing-sip.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="The scout cautiously accepts Advik’s tea, sips it, and realizes his leg no longer hurts.">
+    <img id="page-2" src="breakthrough.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Golden ripples cross the pond, leaves rise, and the scout’s breakthrough to Third Stage sends a golden beam into the clouds.">
+    <img id="page-3" src="mortal-path.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik asks about divinity. The scout explains Mortal, Prana Sight, Prana Flow and Sky Path.">
+    <img id="page-4" src="divinity-stages.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout was Peak Second for a century and is now Early Third. Flashes show stages I through VI, including the Asura Commander at Fifth.">
     <div class="tattva-flashes">
-      <img src="supreme-tattva.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Agni is Seventh, Surya Eighth, Indra and the Asura Sovereign Ninth. Shiva, Brahma and Narayana are Supreme Tattva. The scout wonders where Advik fits.">
+      <img id="page-5" src="supreme-tattva.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Agni is Seventh, Surya Eighth, Indra and the Asura Sovereign Ninth. Shiva, Brahma and Narayana are Supreme Tattva. The scout wonders where Advik fits.">
     </div>
   </main>
   <footer>
-    <a href="#">Back to top</a>
-    <a class="episode-next" href="/episodes/8/">Next: Episode 8 →</a>
-    <a href="/episodes/6/">← Previous: Episode 6</a>
+    <a href="#top">Back to top</a>
+    <a class="episode-next" href="/episodes/8/">Next: Episode 8</a>
+    <a href="/episodes/6/">Previous: Episode 6</a>
     <a href="/#read">Back to the series</a>
     <a href="https://www.webtoons.com/en/canvas/dont-cross-my-boundary-gods/list?title_no=1190016">More chapters on WEBTOON</a>
+    <a href="/contact/">Contact Author</a>
   </footer>
+  <dialog class="reader-dialog" aria-labelledby="reader-tools-title">
+    <div class="reader-dialog-heading"><h2 id="reader-tools-title">Reader tools</h2><form method="dialog"><button type="submit">Close</button></form></div>
+    <label class="reader-page-control">Jump to page <select class="reader-page-select"></select></label>
+    <div class="reader-dialog-actions">
+      <button type="button" class="reader-bookmark">Bookmark this page</button>
+      <button type="button" class="reader-share">Share this page</button>
+      <button type="button" class="reader-focus" aria-pressed="false">Focus mode</button>
+    </div>
+    <p class="reader-message" role="status"></p>
+  </dialog>
   <script src="/episodes/reader.js" defer></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <nav class="reader-toolbar" aria-label="Reader navigation">
     <div class="reader-toolbar-inner">
-      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">← Series</a>
+      <a class="series-link" href="/#read" aria-label="Back to Don’t Cross My Boundary, Gods">Series</a>
       <details class="episode-menu">
         <summary>Episode 12 <span aria-hidden="true">▾</span></summary>
         <div class="episode-menu-links">
@@ -35,25 +35,39 @@
           <a href="/episodes/12/" aria-current="page">Episode 12</a>
         </div>
       </details>
+      <button type="button" class="reader-options" hidden>Reader tools</button>
     </div>
   </nav>
   <header id="top">
+    <p>Episode 12</p>
+    <h1>At the Foot of the Steps</h1>
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main data-episode="12" aria-label="Episode 12 artwork">
-    <img src="01-shauryans-landing.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="Arinjay tells Shauryan that victory depends on merit. Shauryan leaps from his carriage and cracks the arena floor on landing.">
-    <img src="02-wind-and-lightning.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Arinjay’s golden wind clips Shauryan’s shoulder. Shauryan strikes back with lightning and their powers collide above the lotus emblem.">
-    <img src="03-the-second-exchange.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Shauryan breaks Arinjay’s twin gusts. Arinjay clears a low lightning strike and braces as Shauryan gathers a brighter charge.">
-    <img src="04-shauryans-final-strike.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Shauryan’s lightning tears through Arinjay’s defense. The referee confirms Arinjay is dead. Shauryan laughs and mocks the spectators.">
-    <img src="05-anyone-else.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Shauryan asks if anyone else will challenge him. The crowd stays silent, and the frightened referee begins to announce the winner.">
-    <img src="06-wait.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik says, “Wait.” The stunned crowd parts as he walks to the foot of the arena steps and stops below Shauryan.">
+    <img id="page-1" src="01-shauryans-landing.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="Arinjay tells Shauryan that victory depends on merit. Shauryan leaps from his carriage and cracks the arena floor on landing.">
+    <img id="page-2" src="02-wind-and-lightning.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Arinjay’s golden wind clips Shauryan’s shoulder. Shauryan strikes back with lightning and their powers collide above the lotus emblem.">
+    <img id="page-3" src="03-the-second-exchange.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Shauryan breaks Arinjay’s twin gusts. Arinjay clears a low lightning strike and braces as Shauryan gathers a brighter charge.">
+    <img id="page-4" src="04-shauryans-final-strike.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Shauryan’s lightning tears through Arinjay’s defense. The referee confirms Arinjay is dead. Shauryan laughs and mocks the spectators.">
+    <img id="page-5" src="05-anyone-else.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Shauryan asks if anyone else will challenge him. The crowd stays silent, and the frightened referee begins to announce the winner.">
+    <img id="page-6" src="06-wait.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik says, “Wait.” The stunned crowd parts as he walks to the foot of the arena steps and stops below Shauryan.">
   </main>
   <footer>
-    <a href="#">Back to top</a>
-    <a href="/episodes/11/">← Previous: Episode 11</a>
+    <a href="#top">Back to top</a>
+    <a href="/episodes/11/">Previous: Episode 11</a>
     <a href="/#read">Back to the series</a>
     <a href="https://www.webtoons.com/en/canvas/dont-cross-my-boundary-gods/list?title_no=1190016">More chapters on WEBTOON</a>
+    <a href="/contact/">Contact Author</a>
   </footer>
+  <dialog class="reader-dialog" aria-labelledby="reader-tools-title">
+    <div class="reader-dialog-heading"><h2 id="reader-tools-title">Reader tools</h2><form method="dialog"><button type="submit">Close</button></form></div>
+    <label class="reader-page-control">Jump to page <select class="reader-page-select"></select></label>
+    <div class="reader-dialog-actions">
+      <button type="button" class="reader-bookmark">Bookmark this page</button>
+      <button type="button" class="reader-share">Share this page</button>
+      <button type="button" class="reader-focus" aria-pressed="false">Focus mode</button>
+    </div>
+    <p class="reader-message" role="status"></p>
+  </dialog>
   <script src="/episodes/reader.js" defer></script>
 </body>
 </html>
