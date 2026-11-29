@@ -50,6 +50,10 @@ header p { margin: 0; color: #c4bba9; font-size: .85rem; }
   top: 100%;
   right: 0;
   min-width: 9rem;
+  max-height: calc(100vh - 4rem);
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: .25rem;
   border: 1px solid #453748;
   border-radius: .6rem;
