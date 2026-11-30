@@ -20,6 +20,13 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Don’t Cross My Boundary, Gods!", "item": "https://www.dontcrossmyboundarygods.online/"}, {"@type": "ListItem", "position": 2, "name": "Episode 4", "item": "https://www.dontcrossmyboundarygods.online/episodes/4/"}]}</script>
   <link rel="stylesheet" href="/assets/brand.css">
   <link rel="stylesheet" href="/episodes/reader.css?v=4">
+  <style>
+    #comic-pages .apsara-court {
+      aspect-ratio: 900 / 700;
+      object-fit: cover;
+      object-position: center bottom;
+    }
+  </style>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -63,10 +70,24 @@
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main id="comic-pages" data-episode="4" aria-label="Episode 4 artwork">
-    <img id="page-1" src="art-v3/shiva.webp" width="900" height="1125" decoding="async" fetchpriority="high" alt="Shiva opens his eyes amid the stars, studies Earth with a curious smile and says, ‘Interesting…’">
-    <img id="page-2" class="scene-continuation" src="art-v3/narayana.webp" width="900" height="1125" decoding="async" loading="lazy" alt="The tremor reaches Narayana on the coils of a many-headed serpent. ‘This tremor… has something awakened in Bharatvarsh?’">
-    <img id="page-3" class="scene-continuation" src="art-v3/brahma.webp" width="900" height="1125" decoding="async" loading="lazy" alt="From his golden lotus throne, Brahma senses a surge of power. ‘Who among the three realms can it be to reach such a level…?’">
-    <img id="page-4" class="scene-continuation" src="art-v3/apsara-dance.webp" width="900" height="1125" decoding="async" loading="lazy" alt="Buddha senses an age of calamity and an anomaly in the mortal realm. Cosmic mist gives way to three apsaras dancing in Indra’s court.">
+    <div id="page-1" role="group" aria-label="Shiva">
+      <img src="art-v4/shiva-collapsing-star.webp" width="887" height="1774" decoding="async" fetchpriority="high" alt="Shiva meditates as a dying star folds inward to an ember above his palm.">
+      <img class="scene-continuation" src="art-v4/shiva-follows-the-ripple.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Shiva shapes the star’s ashes into a nebula. He turns toward a disturbance and asks, ‘Where did that ripple come from?’">
+      <img class="scene-continuation" src="art-v4/shiva-sees-earth.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Shiva follows the ripple until a distant point resolves into Earth. Watching the planet, he smiles and says, ‘Interesting…’">
+    </div>
+    <div id="page-2" role="group" aria-label="Narayana">
+      <img class="scene-continuation" src="art-v4/narayana-and-shesha.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Narayana rises from Shesha’s coils as his chakra takes shape above his palm. ‘The whole ocean felt that.’">
+      <img class="scene-continuation" src="art-v4/narayana-diverts-the-wave.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Narayana turns a wave of the Cosmic Ocean around a world. ‘This tremor… has something awakened in Bharatvarsh?’">
+    </div>
+    <div id="page-3" role="group" aria-label="Brahma">
+      <img class="scene-continuation" src="art-v4/brahma-gathers-stardust.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Brahma gathers stardust into a glowing point between his hands. ‘Every world begins with a seed.’">
+      <img class="scene-continuation" src="art-v4/brahma-creates-a-world.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Brahma forms land, seas and clouds around the seed. He notices a distant ripple and wonders, ‘Who among the three realms can it be to reach such a level…?’">
+    </div>
+    <div id="page-4" role="group" aria-label="Buddha and Indra’s court">
+      <img class="scene-continuation" src="art-v4/buddha-senses-the-tremor.webp" width="887" height="1774" decoding="async" loading="lazy" alt="The tremor reaches Buddha in meditation. He stills the waves around his lotus and thinks, ‘An age of calamity has come…’">
+      <img class="scene-continuation" src="art-v4/buddha-sees-the-anomaly.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Buddha follows a faint light through the stillness toward a distant valley. ‘An anomaly exists in the mortal realm.’">
+      <img class="scene-continuation apsara-court" src="art-v3/apsara-dance.webp" width="900" height="1125" decoding="async" loading="lazy" alt="Three apsaras dance in Indra’s golden court.">
+    </div>
     <img id="page-5" class="scene-continuation" src="art-v2/dance-interrupted.webp" width="900" height="1439" decoding="async" loading="lazy" alt="A tremor interrupts the apsaras and Indra calls for the dance to stop.">
     <img id="page-6" class="scene-continuation" src="art-v2/indra-questions-the-tremor.webp" width="900" height="1439" decoding="async" loading="lazy" alt="Indra asks if the Asuras are attacking. An adviser tells him it cannot be them.">
     <img id="page-7" class="scene-continuation" src="art-v3/the-trinity.webp" width="900" height="1125" decoding="async" loading="lazy" alt="A sage tells Indra the tremor feels like the wrath of the Trinity.">
