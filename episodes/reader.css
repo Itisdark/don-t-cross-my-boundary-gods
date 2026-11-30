@@ -102,6 +102,14 @@ h1 { margin: .4rem 0; font: 500 clamp(1.9rem, 5vw, 3.65rem)/1.06 var(--display);
 .resume:hover { background: var(--raised); }
 main { max-width: var(--page-width); margin-inline: auto; background: #0a090e; }
 main img { display: block; width: 100%; height: auto; }
+@supports (mask-image: linear-gradient(transparent, #000)) {
+  body:not(.reader-paged) main img.scene-continuation {
+    --scene-fade: min(3.2vw, 23px);
+    position: relative;
+    margin-block-start: calc(-1 * var(--scene-fade));
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--scene-fade));
+  }
+}
 body.reader-paged main { touch-action: pan-y pinch-zoom; }
 body.reader-paged main .scene-blend { margin-top: 0; mask-image: none; }
 body.reader-immersive { --page-width: 860px; background: #08080b; }
