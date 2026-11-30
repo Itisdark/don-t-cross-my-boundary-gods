@@ -26,6 +26,15 @@
       object-fit: cover;
       object-position: center bottom;
     }
+    @supports (mask-image: linear-gradient(transparent, #000)) {
+      body:not(.reader-paged) #comic-pages .buddha-anomaly {
+        --scene-fade: min(9vw, 68px);
+        mask-image: linear-gradient(
+          to bottom, transparent, rgb(0 0 0 / 18%) calc(var(--scene-fade) * .28),
+          rgb(0 0 0 / 82%) calc(var(--scene-fade) * .72), #000 var(--scene-fade)
+        );
+      }
+    }
   </style>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -85,7 +94,7 @@
     </div>
     <div id="page-4" role="group" aria-label="Buddha and Indra’s court">
       <img class="scene-continuation" src="art-v4/buddha-senses-the-tremor.webp" width="887" height="1774" decoding="async" loading="lazy" alt="The tremor reaches Buddha in meditation. He stills the waves around his lotus and thinks, ‘An age of calamity has come…’">
-      <img class="scene-continuation" src="art-v4/buddha-sees-the-anomaly.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Buddha follows a faint light through the stillness toward a distant valley. ‘An anomaly exists in the mortal realm.’">
+      <img class="scene-continuation buddha-anomaly" src="art-v4/buddha-sees-the-anomaly.webp" width="887" height="1774" decoding="async" loading="lazy" alt="Buddha follows a faint light through the stillness toward a distant valley. ‘An anomaly exists in the mortal realm.’">
       <img class="scene-continuation apsara-court" src="art-v3/apsara-dance.webp" width="900" height="1125" decoding="async" loading="lazy" alt="Three apsaras dance in Indra’s golden court.">
     </div>
     <img id="page-5" class="scene-continuation" src="art-v2/dance-interrupted.webp" width="900" height="1439" decoding="async" loading="lazy" alt="A tremor interrupts the apsaras and Indra calls for the dance to stop.">
