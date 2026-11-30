@@ -25,7 +25,7 @@
   }));
   const ascending = [...cards].reverse();
   const resumeLink = document.querySelector("#continue-reading");
-  const latestLink = document.querySelector("#hero-latest");
+  const startLink = document.querySelector("#start-reading");
   const bookmarkLink = document.querySelector("#saved-page");
   const search = document.querySelector("#chapter-search");
   const sort = document.querySelector("#chapter-sort");
@@ -43,16 +43,16 @@
   function syncReading() {
     const last = Number(load("boundary-reader-last-episode"));
     const valid = last > 0 && ascending.some(card => card.number === last) && position(last) >= .01;
-    const older = [...cards].find(card => position(card.number) >= .05 && position(card.number) < .98)
+    const older = [...cards].find(card => position(card.number) >= .01 && position(card.number) < .98)
       || cards.find(card => position(card.number) >= .98);
     const current = valid ? last : older?.number;
     resumeLink.hidden = !current;
-    latestLink.hidden = Boolean(current);
+    startLink.hidden = Boolean(current);
     if (current) {
       const finished = position(current) >= .98;
       const next = finished && ascending.find(card => card.number > current);
       const number = next ? next.number : current;
-      const resume = position(number) >= .05 && position(number) < .98;
+      const resume = position(number) >= .01 && position(number) < .98;
       resumeLink.href = "/episodes/" + number + "/" + (resume ? "#resume" : "");
       resumeLink.textContent = (finished && !next ? "Reread Episode " : "Continue Episode ") + number;
     }
