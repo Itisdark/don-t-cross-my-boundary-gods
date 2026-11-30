@@ -1,9 +1,8 @@
 (() => {
   const art = document.querySelector("main[data-episode]");
-  const images = [...art.querySelectorAll("img")];
   const sections = [...art.children];
   const episode = Number(art.dataset.episode);
-  const count = images.length;
+  const count = sections.length;
   const positionKey = "boundary-reader-episode-" + episode;
   const locationKey = "boundary-reader-location-" + episode;
   const modeKey = "boundary-reader-mode";
@@ -123,8 +122,10 @@
   function moveTo(number, { offset, updateHash = false, announce = false } = {}) {
     if (!validPage(number)) return;
     displayPage(number);
-    images[number - 1].loading = "eager";
-    const bounds = sections[number - 1].getBoundingClientRect();
+    const section = sections[number - 1];
+    const sectionImages = section.matches("img") ? [section] : section.querySelectorAll("img");
+    for (const image of sectionImages) image.loading = "eager";
+    const bounds = section.getBoundingClientRect();
     const buffer = offset === undefined ? toolbar.offsetHeight + 4 : readingLine();
     const distance = offset === undefined ? 0 : clamp(offset) * bounds.height;
     scrollTo({ top: Math.max(0, bounds.top + scrollY + distance - buffer), behavior: "instant" });
@@ -245,7 +246,7 @@
   });
 
   if (typeof dialog.showModal === "function") {
-    images.forEach((_, index) => picker.add(new Option("Page " + (index + 1) + " of " + count, index + 1)));
+    sections.forEach((_, index) => picker.add(new Option("Page " + (index + 1) + " of " + count, index + 1)));
     controls.hidden = false;
     tools.hidden = false;
     for (const button of [tools, pages]) {

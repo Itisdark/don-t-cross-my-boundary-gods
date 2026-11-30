@@ -23,7 +23,6 @@
   <style>
 
     .court-opening { overflow: hidden; }
-    .court-opening img { margin-top: -8.29%; }
     .scene-blend {
       position: relative;
       margin-top: -4%;
@@ -75,11 +74,12 @@
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main id="comic-pages" data-episode="5" aria-label="Episode 5 artwork">
-    <div class="court-opening">
-      <img id="page-1" src="asura-court.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="A wounded Asura commander reports that heavenly lightning struck both armies while the courtyard stayed untouched. The sovereign wonders if the Trinity intervened and orders a retreat and rescue.">
+    <div class="court-opening" id="page-1">
+      <img src="art-v2/asura-arrival.webp" width="900" height="1439" decoding="async" fetchpriority="high" alt="A wounded Asura officer limps into the court. As he kneels, the Sovereign asks, What happened?">
+      <img src="art-v2/asura-court.webp" width="724" height="2172" decoding="async" loading="lazy" alt="A wounded Asura commander reports that heavenly lightning struck both armies while the courtyard stayed untouched. The sovereign wonders if the Trinity intervened and orders a retreat and rescue.">
     </div>
-    <img id="page-2" class="scene-blend valley-transition" src="valley-transition.webp" width="800" height="1200" decoding="async" loading="lazy" alt="Storm clouds give way to sunlight over the wooded valley.">
-    <img id="page-3" class="scene-blend scout-scene" src="wounded-scout.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik wakes from his nap and finds a wounded Deva scout hiding in shrubs outside the gate. An Asura arrow is lodged in the scout’s calf.">
+    <img id="page-2" class="scene-blend valley-transition" src="art-v2/valley-transition.webp" width="900" height="1350" decoding="async" loading="lazy" alt="Storm clouds give way to sunlight over the wooded valley.">
+    <img id="page-3" class="scene-blend scout-scene" src="art-v2/wounded-scout.webp" width="724" height="2172" decoding="async" loading="lazy" alt="Advik wakes from his nap and finds a wounded Deva scout hiding in shrubs outside the gate. An Asura arrow is lodged in the scout’s calf.">
   </main>
   <footer class="episode-footer">
     <p class="episode-kicker">End of Episode 05</p>
@@ -113,6 +113,6 @@
     <p class="reader-message" role="status"></p>
   </dialog>
   <span class="visually-hidden reader-announcement" role="status"></span>
-  <script src="/episodes/reader.js?v=3" defer></script>
+  <script src="/episodes/reader.js?v=4" defer></script>
 </body>
 </html>
