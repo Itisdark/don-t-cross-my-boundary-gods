@@ -19,7 +19,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ComicIssue", "name": "Just Call Me Advik", "url": "https://www.dontcrossmyboundarygods.online/episodes/8/", "description": "A nervous question about cultivation leaves the scout even more confused.", "issueNumber": 8, "inLanguage": "en", "isPartOf": {"@id": "https://www.dontcrossmyboundarygods.online/#series"}, "author": {"@type": "Person", "name": "Divyansh Singh Chandel", "url": "https://www.dontcrossmyboundarygods.online/contact/"}, "image": "https://www.dontcrossmyboundarygods.online/assets/episode-covers/08.webp"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Don’t Cross My Boundary, Gods!", "item": "https://www.dontcrossmyboundarygods.online/"}, {"@type": "ListItem", "position": 2, "name": "Episode 8", "item": "https://www.dontcrossmyboundarygods.online/episodes/8/"}]}</script>
   <link rel="stylesheet" href="/assets/brand.css">
-  <link rel="stylesheet" href="/episodes/reader.css?v=3">
+  <link rel="stylesheet" href="/episodes/reader.css?v=4">
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -63,11 +63,15 @@
     <button class="resume" type="button" hidden>Resume reading</button>
   </header>
   <main id="comic-pages" data-episode="8" aria-label="Episode 8 artwork">
-    <img id="page-1" src="cosmic-cycle.webp" width="724" height="2172" decoding="async" fetchpriority="high" alt="The scout explains why Ninth Stage cannot ascend to Supreme Tattva. Advik privately asks the System if he could defeat the Trinity.">
-    <img id="page-2" src="nervous-question.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The System reply fades and the scout nervously asks about Advik’s stage.">
-    <img id="page-3" src="just-call-me-advik.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout mistakes Advik’s name for a cultivation stage. Advik asks him to use his name.">
-    <img id="page-4" src="a-mortal.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout calls him Lord Advik and asks again. Advik says he is mortal.">
-    <img id="page-5" src="beyond-the-gate.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout thinks Advik is keeping a low profile. Advik knows he is mortal outside the boundary. A leaf drifts across the line.">
+    <div id="page-1" role="group" aria-label="The scout explains Supreme Tattva">
+      <img src="art-v2/the-ninth-stage.webp" width="724" height="314" decoding="async" fetchpriority="high" alt="Advik asks why Indra has not reached Supreme Tattva. The scout explains that the Trinity existed before the first world took shape.">
+      <img class="scene-continuation" src="../1/art-v4/supreme-masters.webp" width="900" height="1125" decoding="async" loading="lazy" alt="Shiva, Brahma and Narayana appear with their respective powers of destruction, creation and preservation.">
+      <img class="scene-continuation" src="art-v2/the-system-stays-silent.webp" width="724" height="958" decoding="async" loading="lazy" alt="The scout explains that cultivation cannot unlock the cycle of creation, preservation and destruction. Advik asks the System whether he could defeat the Trinity inside his boundary, and it stays silent.">
+    </div>
+    <img id="page-2" class="scene-continuation" src="nervous-question.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout nervously asks what stage of divinity Advik has reached.">
+    <img id="page-3" class="scene-continuation" src="art-v2/just-call-me-advik.webp" width="900" height="1350" decoding="async" loading="lazy" alt="Advik: ‘Advik.’ The scout: ‘Is that… a stage beyond Supreme Tattva?’ Advik: ‘It’s my name. Just call me Advik.’">
+    <img id="page-4" class="scene-continuation" src="a-mortal.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout calls him Lord Advik and asks again. Advik says he is mortal.">
+    <img id="page-5" class="scene-continuation" src="beyond-the-gate.webp" width="724" height="2172" decoding="async" loading="lazy" alt="The scout thinks Advik is keeping a low profile. Advik knows he is mortal outside the boundary. A leaf drifts across the line.">
   </main>
   <footer class="episode-footer">
     <p class="episode-kicker">End of Episode 08</p>
@@ -101,6 +105,6 @@
     <p class="reader-message" role="status"></p>
   </dialog>
   <span class="visually-hidden reader-announcement" role="status"></span>
-  <script src="/episodes/reader.js?v=3" defer></script>
+  <script src="/episodes/reader.js?v=4" defer></script>
 </body>
 </html>
