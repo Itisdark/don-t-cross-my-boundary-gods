@@ -6,6 +6,7 @@ const PRICE = 9900;
 const PRODUCT = 'comic-full-unlock-v1';
 const MAX_AGE = 60 * 60 * 24 * 400;
 import { fileURLToPath } from 'node:url';
+import Razorpay from 'razorpay';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), 'episodes');
 
@@ -31,16 +32,11 @@ function cookie(req, name) {
 function setCookie(res, name, value, lifetime) {
   res.setHeader('Set-Cookie', name + '=' + value + '; Path=/; Max-Age=' + lifetime + '; HttpOnly; Secure; SameSite=Lax');
 }
-async function razor(path, body) {
-  const auth = Buffer.from(process.env.RAZORPAY_KEY_ID + ':' + process.env.RAZORPAY_KEY_SECRET).toString('base64');
-  const response = await fetch('https://api.razorpay.com/v1/' + path, {
-    method: body ? 'POST' : 'GET',
-    headers: { Authorization: 'Basic ' + auth, 'Content-Type': 'application/json' },
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(10000),
+function checkoutClient() {
+  return new Razorpay({
+    key_id: process.env.RAZORPAY_KEY_ID,
+    key_secret: process.env.RAZORPAY_KEY_SECRET,
   });
-  if (!response.ok) throw new Error('Razorpay API request failed');
-  return response.json();
 }
 function json(res, status, body) {
   res.statusCode = status;
@@ -53,12 +49,13 @@ async function checkout(req, res, action) {
   const keyPrefix = process.env.VERCEL_ENV === 'production' ? 'rzp_live_' : 'rzp_test_';
   if (!process.env.RAZORPAY_KEY_ID?.startsWith(keyPrefix) || !process.env.RAZORPAY_KEY_SECRET)
     return json(res, 503, { error: 'Checkout is currently unavailable.' });
+  const razorpay = checkoutClient();
   if (action === 'restore') {
     const value = readToken(req.body?.code);
     if (!/^access:pay_[A-Za-z0-9]+$/.test(value))
       return json(res, 400, { error: 'Enter a valid recovery code.' });
-    const payment = await razor('payments/' + value.slice('access:'.length));
-    const order = await razor('orders/' + payment.order_id);
+    const payment = await razorpay.payments.fetch(value.slice('access:'.length));
+    const order = await razorpay.orders.fetch(payment.order_id);
     return unlock(res, order, payment, false);
   }
   if (action === 'order') {
@@ -66,21 +63,21 @@ async function checkout(req, res, action) {
       return json(res, 200, { unlocked: true });
     const pending = readToken(cookie(req, 'comic_order'));
     if (/^order_[A-Za-z0-9]+$/.test(pending)) {
-      const existing = await razor('orders/' + pending);
+      const existing = await razorpay.orders.fetch(pending);
       if (existing.status === 'paid') {
-        const payments = await razor('orders/' + pending + '/payments');
+        const payments = await razorpay.orders.fetchPayments(pending);
         const payment = payments.items.find(item => item.status === 'captured');
         if (payment) return unlock(res, existing, payment);
         return json(res, 409, { error: 'Payment is still processing. Please try again shortly.' });
       }
-      return json(res, 200, { key: process.env.RAZORPAY_KEY_ID, order: existing.id, amount: PRICE });
+      return json(res, 200, { key: process.env.RAZORPAY_KEY_ID, order_id: existing.id, amount: PRICE, currency: 'INR' });
     }
-    const order = await razor('orders', {
+    const order = await razorpay.orders.create({
       amount: PRICE, currency: 'INR', receipt: 'comic_' + randomBytes(12).toString('hex'),
       notes: { product: PRODUCT },
     });
     setCookie(res, 'comic_order', sign(order.id), 60 * 60 * 24 * 30);
-    return json(res, 200, { key: process.env.RAZORPAY_KEY_ID, order: order.id, amount: PRICE });
+    return json(res, 200, { key: process.env.RAZORPAY_KEY_ID, order_id: order.id, amount: PRICE, currency: 'INR' });
   }
   const orderId = readToken(cookie(req, 'comic_order'));
   const { razorpay_order_id: returnedOrder, razorpay_payment_id: paymentId, razorpay_signature: signature } = req.body || {};
@@ -89,7 +86,7 @@ async function checkout(req, res, action) {
       !equal(digest(process.env.RAZORPAY_KEY_SECRET, orderId + '|' + paymentId), signature)) {
     return json(res, 400, { error: 'Payment verification failed.' });
   }
-  const [order, payment] = await Promise.all([razor('orders/' + orderId), razor('payments/' + paymentId)]);
+  const [order, payment] = await Promise.all([razorpay.orders.fetch(orderId), razorpay.payments.fetch(paymentId)]);
   return unlock(res, order, payment);
 }
 function unlock(res, order, payment, includeCode = true) {
@@ -132,6 +129,10 @@ export default async function handler(req, res) {
     res.setHeader('Content-Type', types[file.split('.').at(-1)]);
     return res.end(req.method === 'HEAD' ? undefined : content);
   } catch (error) {
+    if (req.query.action) {
+      if (error.statusCode === 401) return json(res, 401, { error: 'Checkout authentication failed. Please contact support.' });
+      return json(res, 500, { error: 'Checkout is temporarily unavailable. Please try again.' });
+    }
     if (error.code === 'ENOENT') return json(res, 404, { error: 'Chapter file not found.' });
     return json(res, 502, { error: 'We could not complete this request. Please try again.' });
   }

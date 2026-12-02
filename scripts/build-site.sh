@@ -19,6 +19,7 @@ for folder in episodes/*; do
 done
 test -f "$function/episodes/6/index.html"
 cp api/premium.mjs "$function/index.mjs"
+cp -R node_modules "$function/node_modules"
 cat > "$function/.vc-config.json" <<'CONFIG'
 {"runtime":"nodejs22.x","handler":"index.mjs","launcherType":"Nodejs","shouldAddHelpers":true}
 CONFIG

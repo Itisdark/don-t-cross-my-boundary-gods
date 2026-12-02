@@ -1,4 +1,5 @@
 {
   "buildCommand": "sh scripts/build-site.sh",
+  "installCommand": "npm ci --omit=dev",
   "framework": null
 }

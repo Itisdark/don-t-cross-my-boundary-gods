@@ -32,9 +32,14 @@ checkout.addEventListener('click', async () => {
     if (result.unlocked) return showAccess(result);
     if (!window.Razorpay) throw new Error('Checkout could not load. Please try again.');
     const payment = new window.Razorpay({
-      key: result.key, order_id: result.order, amount: result.amount, currency: 'INR',
+      key: result.key, order_id: result.order_id, amount: result.amount, currency: result.currency,
       name: 'Don’t Cross My Boundary, Gods!', description: 'Full comic access',
-      modal: { ondismiss: () => { checkout.disabled = false; } },
+      modal: {
+        ondismiss: () => {
+          checkout.disabled = false;
+          status.textContent = 'Checkout closed. You can try again.';
+        },
+      },
       handler: async (details) => {
         status.textContent = 'Checking your payment…';
         try {
