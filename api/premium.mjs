@@ -1,11 +1,11 @@
-import { createDecipheriv, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { access, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const PRICE = 9900;
 const PRODUCT = 'comic-full-unlock-v1';
 const MAX_AGE = 60 * 60 * 24 * 400;
-const root = join(process.cwd(), 'sealed-chapters');
+const root = join(process.cwd(), 'episodes');
 
 function digest(key, value) {
   return createHmac('sha256', key).update(value).digest('hex');
@@ -48,7 +48,8 @@ function json(res, status, body) {
 async function checkout(req, res, action) {
   if (req.method !== 'POST' || !['order', 'verify', 'restore'].includes(action))
     return json(res, 405, { error: 'Method not allowed.' });
-  if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET)
+  const keyPrefix = process.env.VERCEL_ENV === 'production' ? 'rzp_live_' : 'rzp_test_';
+  if (!process.env.RAZORPAY_KEY_ID?.startsWith(keyPrefix) || !process.env.RAZORPAY_KEY_SECRET)
     return json(res, 503, { error: 'Checkout is currently unavailable.' });
   if (action === 'restore') {
     const value = readToken(req.body?.code);
@@ -114,16 +115,18 @@ export default async function handler(req, res) {
     if (typeof chapter !== 'string' || !/^(?:[6-9]|[1-9][0-9]+)$/.test(chapter) ||
         typeof file !== 'string' || !/^(?:[\w-]+\/)*[\w-]+\.(html|webp|png|jpe?g|avif)$/.test(file))
       return json(res, 404, { error: 'Chapter file not found.' });
-    const encrypted = await readFile(join(root, chapter, file + '.bin'));
+    const path = join(root, chapter, file);
     if (!readToken(cookie(req, 'comic_access')).startsWith('access:')) {
       if (file !== 'index.html') return json(res, 403, { error: 'Full comic access required.' });
+      await access(path);
       res.setHeader('Content-Type', types.html);
       return res.end(req.method === 'HEAD' ? undefined : lockedPage(chapter));
     }
-    const decipher = createDecipheriv('aes-256-gcm', Buffer.from(process.env.PREMIUM_CONTENT_KEY || '', 'hex'), encrypted.subarray(0, 12));
-    decipher.setAAD(Buffer.from(chapter + '/' + file));
-    decipher.setAuthTag(encrypted.subarray(12, 28));
-    const content = Buffer.concat([decipher.update(encrypted.subarray(28)), decipher.final()]);
+    const original = await readFile(path);
+    const content = file === 'index.html'
+      ? original.toString().replace(/(<img[^>]+src=")(?![./]|https?:)([^"]+)"/g,
+        (_, attribute, source) => attribute + '/episodes/' + chapter + '/' + source + '"')
+      : original;
     res.setHeader('Content-Type', types[file.split('.').at(-1)]);
     return res.end(req.method === 'HEAD' ? undefined : content);
   } catch (error) {
