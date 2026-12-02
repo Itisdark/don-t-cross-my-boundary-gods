@@ -1,19 +1,4 @@
 {
   "buildCommand": "sh scripts/build-site.sh",
-  "outputDirectory": ".site-output",
-  "functions": {
-    "api/premium.mjs": {
-      "includeFiles": "episodes/**"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/episodes/:chapter(6|7|8|9|[1-9][0-9]+)/:file*",
-      "destination": "/api/premium?chapter=:chapter&file=:file"
-    },
-    {
-      "source": "/unlock/:action(order|verify|restore)",
-      "destination": "/api/premium?action=:action"
-    }
-  ]
+  "framework": null
 }

@@ -1,11 +1,13 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { access, readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 const PRICE = 9900;
 const PRODUCT = 'comic-full-unlock-v1';
 const MAX_AGE = 60 * 60 * 24 * 400;
-const root = join(process.cwd(), 'episodes');
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), 'episodes');
 
 function digest(key, value) {
   return createHmac('sha256', key).update(value).digest('hex');
