@@ -259,3 +259,16 @@ section[id] { scroll-margin-top: 5rem; }
 .chapter-badge[data-access="locked"] { color: var(--accent); }
 .chapter-badge[data-access="locked"]::before { content: ""; inline-size: .6rem; block-size: .45rem; border: 1px solid currentColor; border-radius: .1rem; box-shadow: 0 -.29rem 0 -.1rem var(--panel), 0 -.29rem 0 0 currentColor; margin-top: .22rem; }
 .chapter-badge[data-access="unlocked"] { color: #b6dda0; }
+
+.read-platforms { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.read-platforms-label { color: var(--muted); margin-inline-end: .25rem; font-weight: 650; }
+.read-platforms a { display: inline-flex; align-items: center; gap: .48rem; min-height: 44px; padding: .32rem .62rem; border: 1px solid var(--line); border-radius: .42rem; background: var(--panel); color: var(--text); text-decoration: none; font-size: .88rem; }
+.read-platforms a:hover, .read-platforms a:focus-visible { border-color: var(--accent); }
+.platform-icon { display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding-inline: .15rem; border-radius: .3rem; color: #fff; font: 800 .68rem/1 system-ui, sans-serif; }
+.platform-webtoon { background: #00753e; }
+.platform-indianmanga { background: #a14b16; }
+.platform-manga-plus { background: #b52131; }
+.platform-itch { background: #a42d47; }
+@media (max-width: 37rem) {
+  .read-platforms-label { flex-basis: 100%; }
+}
