@@ -65,3 +65,8 @@ restore.addEventListener('submit', async (event) => {
     status.textContent = error.message;
   }
 });
+
+if (location.hash === "#restore") {
+  restore.closest("details").open = true;
+  restore.querySelector("input").focus();
+}

@@ -251,3 +251,11 @@ section[id] { scroll-margin-top: 5rem; }
 .contact-page { max-width: 760px; }
 .contact-page h1 { font-size: clamp(2.6rem,7vw,4.8rem); margin-bottom: 1.3rem; letter-spacing: -.045em; }
 .author-email { overflow-wrap: anywhere; }
+
+.chapter-access:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; padding: .85rem 1rem; margin: 0 0 1rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); }
+.chapter-access p { flex: 1 1 16rem; margin: 0; }
+.chapter-unlock { border-color: var(--accent); color: var(--accent); }
+.chapter-badge { display: inline-flex; align-items: center; gap: .26rem; margin-inline-start: .45rem; color: var(--muted); font-size: .76rem; font-weight: 650; }
+.chapter-badge[data-access="locked"] { color: var(--accent); }
+.chapter-badge[data-access="locked"]::before { content: ""; inline-size: .6rem; block-size: .45rem; border: 1px solid currentColor; border-radius: .1rem; box-shadow: 0 -.29rem 0 -.1rem var(--panel), 0 -.29rem 0 0 currentColor; margin-top: .22rem; }
+.chapter-badge[data-access="unlocked"] { color: #b6dda0; }

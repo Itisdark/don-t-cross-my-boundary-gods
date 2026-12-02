@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ComicSeries", "@id": "https://www.dontcrossmyboundarygods.online/#series", "name": "Don’t Cross My Boundary, Gods!", "url": "https://www.dontcrossmyboundarygods.online/", "description": "Follow Advik from his golden courtyard to the contest in Mayapuri. Read the fantasy comic, explore the artwork, and play Boundary Defense.", "inLanguage": "en", "image": "https://www.dontcrossmyboundarygods.online/assets/arena-hero.webp", "author": {"@type": "Person", "name": "Divyansh Singh Chandel", "url": "https://www.dontcrossmyboundarygods.online/contact/"}, "numberOfIssues": 12}</script>
   <link rel="stylesheet" href="/assets/brand.css">
-  <link rel="stylesheet" href="/assets/reading-hub.css?v=3">
-  <script src="/assets/reading-hub.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/reading-hub.css?v=4">
+  <script src="/assets/reading-hub.js?v=4" defer></script>
   <script src="/assets/boundary-game.js" defer></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -59,120 +59,27 @@
         <h2 id="episode-library-title">Episodes</h2>
         <a class="text-link" href="https://www.webtoons.com/en/canvas/dont-cross-my-boundary-gods/list?title_no=1190016">Read on WEBTOON</a>
       </div>
+      <div class="chapter-access">
+        <p><strong>Episodes 1–5 are free.</strong> Unlock Episode 6 onward with one ₹99 payment.</p>
+        <a class="button chapter-unlock" href="/episodes/6/">Unlock all episodes · ₹99</a>
+        <a class="text-link chapter-restore" href="/episodes/6/#restore">Restore access</a>
+      </div>
       <div class="library-tools" hidden>
         <label>Find an episode <input id="chapter-search" type="search" placeholder="Search title or number"></label>
-        <label>Sort <select id="chapter-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label>
+        <label>Access <select id="chapter-access-filter"><option value="all">All episodes</option><option value="free">Free episodes</option><option value="premium">Premium episodes</option></select></label>
+        <label>Sort <select id="chapter-sort"><option value="oldest">Oldest first</option><option value="newest">Newest first</option></select></label>
         <button class="button" type="button" id="unread" aria-pressed="false">Unread</button>
       </div>
       <p id="no-episodes" class="empty" role="status" hidden>No episodes match your search.</p>
-      <ol class="episode-grid" reversed>
+      <ol class="episode-grid">
           <li>
-            <a class="episode-card" href="/episodes/13/" data-episode="13">
-              <img src="/assets/episode-covers/13.webp" alt="" width="720" height="405" loading="lazy" decoding="async" />
+            <a class="episode-card" href="/episodes/1/" data-episode="1">
+              <img src="/assets/episode-covers/01.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
               <div class="episode-card-copy">
-                <span class="episode-label">Episode 13</span>
-                <h3>He Didn’t Even Flinch</h3>
-                <p>Advik steps into the arena, and Shauryan tries to end the match in one strike.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/12/" data-episode="12">
-              <img src="/assets/episode-covers/12.webp" alt="" width="720" height="405" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 12</span>
-                <h3>Anyone Else?</h3>
-                <p>Arinjay challenges Shauryan in the arena as the crowd waits to see what the newcomer can do.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/11/" data-episode="11">
-              <img src="/assets/episode-covers/11.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 11</span>
-                <h3>A Voice Above the Arena</h3>
-                <p>Two princes face off at the swayamvar. A voice from above interrupts the victory.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/10/" data-episode="10">
-              <img src="/assets/episode-covers/10.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 10</span>
-                <h3>Through the Gates of Mayapuri</h3>
-                <p>Advik follows the mountain road to Mayapuri and discovers what lies behind its walls.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/9/" data-episode="9">
-              <img src="/assets/episode-covers/09.webp" alt="" width="720" height="405" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 9</span>
-                <h3>The First Mission</h3>
-                <p>For the first time in three years, the System gives Advik a mission.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/8/" data-episode="8">
-              <img src="/assets/episode-covers/08.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 8</span>
-                <h3>Just Call Me Advik</h3>
-                <p>A nervous question about cultivation leaves the scout even more confused.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/7/" data-episode="7">
-              <img src="/assets/episode-covers/07.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 7</span>
-                <h3>A Breakthrough in Half a Cup</h3>
-                <p>A sip of courtyard tea gives the scout more than he bargained for.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/6/" data-episode="6">
-              <img src="/assets/episode-covers/06.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 6</span>
-                <h3>A Cup of Sanjeevani</h3>
-                <p>Advik welcomes the frightened scout into his courtyard and offers him tea.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/5/" data-episode="5">
-              <img src="/assets/episode-covers/05.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 5</span>
-                <h3>One Step Outside</h3>
-                <p>The Asura court weighs its losses while a wounded scout searches for shelter.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/4/" data-episode="4">
-              <img src="/assets/episode-covers/04.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 4</span>
-                <h3>When the Heavens Tremble</h3>
-                <p>The shockwaves from the valley reach the highest reaches of the heavens.</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="episode-card" href="/episodes/3/" data-episode="3">
-              <img src="/assets/episode-covers/03.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
-              <div class="episode-card-copy">
-                <span class="episode-label">Episode 3</span>
-                <h3>Do Not Disturb the Supreme One</h3>
-                <p>When the fighting reaches his valley, Advik has a few words for both armies.</p>
+                <span class="episode-label">Episode 1</span>
+                <span class="chapter-badge" data-access="free">Free</span>
+                <h3>Invincible Inside My Courtyard</h3>
+                <p>Advik’s quiet afternoon introduces the golden boundary that guards his home.</p>
               </div>
             </a>
           </li>
@@ -181,18 +88,130 @@
               <img src="/assets/episode-covers/02.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
               <div class="episode-card-copy">
                 <span class="episode-label">Episode 2</span>
+                <span class="chapter-badge" data-access="free">Free</span>
                 <h3>Ambush Over Mayapuri</h3>
                 <p>A Deva patrol rides over Mayapuri and straight into an Asura ambush.</p>
               </div>
             </a>
           </li>
           <li>
-            <a class="episode-card" href="/episodes/1/" data-episode="1">
-              <img src="/assets/episode-covers/01.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+            <a class="episode-card" href="/episodes/3/" data-episode="3">
+              <img src="/assets/episode-covers/03.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
               <div class="episode-card-copy">
-                <span class="episode-label">Episode 1</span>
-                <h3>Invincible Inside My Courtyard</h3>
-                <p>Advik’s quiet afternoon introduces the golden boundary that guards his home.</p>
+                <span class="episode-label">Episode 3</span>
+                <span class="chapter-badge" data-access="free">Free</span>
+                <h3>Do Not Disturb the Supreme One</h3>
+                <p>When the fighting reaches his valley, Advik has a few words for both armies.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/4/" data-episode="4">
+              <img src="/assets/episode-covers/04.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 4</span>
+                <span class="chapter-badge" data-access="free">Free</span>
+                <h3>When the Heavens Tremble</h3>
+                <p>The shockwaves from the valley reach the highest reaches of the heavens.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/5/" data-episode="5">
+              <img src="/assets/episode-covers/05.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 5</span>
+                <span class="chapter-badge" data-access="free">Free</span>
+                <h3>One Step Outside</h3>
+                <p>The Asura court weighs its losses while a wounded scout searches for shelter.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/6/" data-episode="6">
+              <img src="/assets/episode-covers/06.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 6</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>A Cup of Sanjeevani</h3>
+                <p>Advik welcomes the frightened scout into his courtyard and offers him tea.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/7/" data-episode="7">
+              <img src="/assets/episode-covers/07.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 7</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>A Breakthrough in Half a Cup</h3>
+                <p>A sip of courtyard tea gives the scout more than he bargained for.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/8/" data-episode="8">
+              <img src="/assets/episode-covers/08.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 8</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>Just Call Me Advik</h3>
+                <p>A nervous question about cultivation leaves the scout even more confused.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/9/" data-episode="9">
+              <img src="/assets/episode-covers/09.webp" alt="" width="720" height="405" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 9</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>The First Mission</h3>
+                <p>For the first time in three years, the System gives Advik a mission.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/10/" data-episode="10">
+              <img src="/assets/episode-covers/10.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 10</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>Through the Gates of Mayapuri</h3>
+                <p>Advik follows the mountain road to Mayapuri and discovers what lies behind its walls.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/11/" data-episode="11">
+              <img src="/assets/episode-covers/11.webp" alt="" width="384" height="216" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 11</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>A Voice Above the Arena</h3>
+                <p>Two princes face off at the swayamvar. A voice from above interrupts the victory.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/12/" data-episode="12">
+              <img src="/assets/episode-covers/12.webp" alt="" width="720" height="405" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 12</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>Anyone Else?</h3>
+                <p>Arinjay challenges Shauryan in the arena as the crowd waits to see what the newcomer can do.</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="episode-card" href="/episodes/13/" data-episode="13">
+              <img src="/assets/episode-covers/13.webp" alt="" width="720" height="405" loading="lazy" decoding="async" />
+              <div class="episode-card-copy">
+                <span class="episode-label">Episode 13</span>
+                <span class="chapter-badge" data-access="locked">Locked</span>
+                <h3>He Didn’t Even Flinch</h3>
+                <p>Advik steps into the arena, and Shauryan tries to end the match in one strike.</p>
               </div>
             </a>
           </li>

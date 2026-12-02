@@ -107,6 +107,9 @@ export default async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   if (!process.env.PREMIUM_ACCESS_SECRET) return json(res, 503, { error: 'Premium reading is currently unavailable.' });
   try {
+    if (req.query.action === 'status' && req.method === 'GET') {
+      return json(res, 200, { unlocked: readToken(cookie(req, 'comic_access')).startsWith('access:') });
+    }
     if (req.query.action) return await checkout(req, res, req.query.action);
     const { chapter } = req.query;
     const file = req.query.file || 'index.html';
@@ -138,5 +141,5 @@ export default async function handler(req, res) {
   }
 }
 function lockedPage(chapter) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unlock Chapter ${chapter} | Don’t Cross My Boundary, Gods!</title><link rel="stylesheet" href="/assets/premium.css"><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><script src="/assets/premium.js" defer></script></head><body><main><a href="/#read">All chapters</a><p>Chapter ${chapter}</p><h1>Unlock the full comic</h1><p>Pay ₹99 once for Chapter 6 onward, including future chapters. Chapters 1–5 are free.</p><button type="button" id="checkout">Pay ₹99 with Razorpay</button><p id="status" role="status" aria-live="polite"></p><div id="purchased" hidden><p>Save this recovery code to restore access on another device.</p><input id="recovery" readonly aria-label="Your recovery code"><p><a href="/episodes/${chapter}/">Continue reading</a></p></div><details><summary>Already purchased?</summary><form id="restore"><label for="code">Recovery code</label><input id="code" required autocomplete="off" spellcheck="false"><button>Restore access</button></form></details><p><a href="/contact/">Payment support</a></p></main></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unlock Chapter ${chapter} | Don’t Cross My Boundary, Gods!</title><link rel="stylesheet" href="/assets/premium.css"><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><script src="/assets/premium.js" defer></script></head><body><main><a href="/#read">All chapters</a><p>Chapter ${chapter}</p><h1>Unlock the full comic</h1><p>Pay ₹99 once for Chapter 6 onward, including future chapters. Chapters 1–5 are free.</p><button type="button" id="checkout">Pay ₹99 with Razorpay</button><p id="status" role="status" aria-live="polite"></p><div id="purchased" hidden><p>Save this recovery code to restore access on another device.</p><input id="recovery" readonly aria-label="Your recovery code"><p><a href="/episodes/${chapter}/">Continue reading</a></p></div><details id="restore-access"><summary>Already purchased?</summary><form id="restore"><label for="code">Recovery code</label><input id="code" required autocomplete="off" spellcheck="false"><button>Restore access</button></form></details><p><a href="/contact/">Payment support</a></p></main></body></html>`;
 }

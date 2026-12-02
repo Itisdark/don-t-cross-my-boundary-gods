@@ -23,12 +23,15 @@
     number: Number(link.dataset.episode),
     words: link.textContent.toLowerCase().replace(/\s+/g, " ").trim()
   }));
-  const ascending = [...cards].reverse();
+  const ascending = [...cards].sort((a, b) => a.number - b.number);
+  const descending = [...ascending].reverse();
   const resumeLink = document.querySelector("#continue-reading");
   const startLink = document.querySelector("#start-reading");
   const bookmarkLink = document.querySelector("#saved-page");
   const search = document.querySelector("#chapter-search");
   const sort = document.querySelector("#chapter-sort");
+  const accessFilter = document.querySelector("#chapter-access-filter");
+  let unlocked = false;
   const unread = document.querySelector("#unread");
   const empty = document.querySelector("#no-episodes");
 
@@ -43,8 +46,8 @@
   function syncReading() {
     const last = Number(load("boundary-reader-last-episode"));
     const valid = last > 0 && ascending.some(card => card.number === last) && position(last) >= .01;
-    const older = [...cards].find(card => position(card.number) >= .01 && position(card.number) < .98)
-      || cards.find(card => position(card.number) >= .98);
+    const older = descending.find(card => position(card.number) >= .01 && position(card.number) < .98)
+      || descending.find(card => position(card.number) >= .98);
     const current = valid ? last : older?.number;
     resumeLink.hidden = !current;
     startLink.hidden = Boolean(current);
@@ -54,7 +57,7 @@
       const number = next ? next.number : current;
       const resume = position(number) >= .01 && position(number) < .98;
       resumeLink.href = "/episodes/" + number + "/" + (resume ? "#resume" : "");
-      resumeLink.textContent = (finished && !next ? "Reread Episode " : "Continue Episode ") + number;
+      resumeLink.textContent = (number > 5 && !unlocked ? "Unlock Episode " : finished && !next ? "Reread Episode " : "Continue Episode ") + number;
     }
 
     let bookmark = null;
@@ -90,12 +93,14 @@
     let shown = 0;
     cards.forEach(card => {
       const match = episodeNumber ? card.number === Number(episodeNumber[1]) : words.every(word => card.words.includes(word));
-      card.row.hidden = !match || (onlyUnread && position(card.number) >= .01);
+      const access = card.number <= 5 ? "free" : "premium";
+      card.row.hidden = !match || (accessFilter.value !== "all" && accessFilter.value !== access) || (onlyUnread && position(card.number) >= .01);
       if (!card.row.hidden) shown++;
     });
     empty.hidden = shown > 0;
   }
 
+  accessFilter.addEventListener("change", filterEpisodes);
   search.addEventListener("input", filterEpisodes);
   unread.addEventListener("click", () => {
     unread.setAttribute("aria-pressed", String(unread.getAttribute("aria-pressed") !== "true"));
@@ -104,11 +109,28 @@
   sort.addEventListener("change", () => {
     const oldest = sort.value === "oldest";
     library.toggleAttribute("reversed", !oldest);
-    for (const card of oldest ? ascending : cards) library.append(card.row);
+    for (const card of oldest ? ascending : descending) library.append(card.row);
   });
   document.querySelector(".library-tools").hidden = false;
   syncReading();
-  addEventListener("pageshow", syncReading);
+  async function syncAccess() {
+    try {
+      const response = await fetch("/unlock/status");
+      if (!response.ok) return;
+      unlocked = (await response.json()).unlocked === true;
+      document.querySelector(".chapter-access").toggleAttribute("hidden", unlocked);
+      for (const card of cards) {
+        if (card.number <= 5) continue;
+        const badge = card.link.querySelector(".chapter-badge");
+        if (badge) {
+          badge.dataset.access = unlocked ? "unlocked" : "locked";
+          badge.textContent = unlocked ? "Unlocked" : "Locked";
+        }
+      }
+      syncReading();
+    } catch {}
+  }
+  addEventListener("pageshow", () => { syncReading(); syncAccess(); });
 
   const filters = Array.from(document.querySelectorAll("[data-filter]"));
   const scenes = Array.from(document.querySelectorAll(".scene-card"));

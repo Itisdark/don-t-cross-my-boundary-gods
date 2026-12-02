@@ -26,7 +26,7 @@ CONFIG
 cat > "$output/config.json" <<'CONFIG'
 {"version":3,"routes":[
   {"src":"/episodes/(6|7|8|9|[1-9][0-9]+)/?(?:/(.*))?$","dest":"/premium?chapter=$1&file=$2"},
-  {"src":"/unlock/(order|verify|restore)$","dest":"/premium?action=$1"},
+  {"src":"/unlock/(order|verify|restore|status)$","dest":"/premium?action=$1"},
   {"handle":"filesystem"},
   {"src":"/(.*)/$","dest":"/$1/index.html"},
   {"src":"/$","dest":"/index.html"}
